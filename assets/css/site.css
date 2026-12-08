@@ -432,6 +432,8 @@ h1 { font-size: clamp(32px, 4.4vw, 48px); letter-spacing: -.04em; }
 .tool-proof-cases p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
 .tool-proof-related { margin-top: 22px !important; padding-left: 14px; border-left: 2px solid var(--ink); font-size: 12px; }
 .tool-proof-related a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
+.search-opportunity-intro { max-width: 760px; }
+.search-opportunity .tool-proof-cases h3 { line-height: 1.45; }
 .svg-proof-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .svg-proof-case { min-width: 0; border: 1px solid var(--line); background: #fff; }
 .svg-proof-case > header { padding: 14px; border-bottom: 1px solid var(--line); }

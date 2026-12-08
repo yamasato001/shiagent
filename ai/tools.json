@@ -439,7 +439,7 @@
       },
       "name": {
         "en": "Canvas Padding Add image margins",
-        "ja": "余白追加"
+        "ja": "画像に余白を追加"
       },
       "description": {
         "en": "Add pixel or percentage padding around images, or center them on a fixed 512×512 canvas. Batch process images with transparent, white, black, or custom backgrounds.",

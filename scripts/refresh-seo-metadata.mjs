@@ -298,6 +298,141 @@ const toolExamples = {
   "workflows/custom": ["例：Auto Trim→リサイズ→WebP変換→連番化を自分用ワークフローとして保存します。", "Example: save Auto Trim → Resize → WebP → Rename as a reusable workflow."],
 };
 
+const searchOpportunityGuides = {
+  "canvas-padding": {
+    ja: {
+      kicker: "設定の選び方",
+      title: "画像に余白を追加するときの3つの判断",
+      intro: "元画像を切らずに周囲を広げます。追加したい余白の決まり方に合わせて、相対余白か固定キャンバスを選びます。",
+      cards: [
+        ["元画像に対して同じ比率を足す", "相対余白では、横幅と高さを基準に上下左右へ余白を追加します。寸法が違う画像にも、見た目が近い比率の余白を付けたい場合に向いています。"],
+        ["仕上がり寸法を統一する", "固定キャンバスでは、512×512など出力サイズを先に決めて中央へ配置します。複数の商品画像やアイコンの外形を揃える用途に適しています。"],
+        ["余白を消したい場合", "このツールはキャンバスを広げるためのものです。既存の白・透明余白を検出して削除する場合は、画像トリミングのAuto Trimを使います。"],
+      ],
+      related: ["余白を削除する：", "/ja/image-cropper/", "画像トリミングを開く"],
+    },
+    en: {
+      kicker: "Choosing settings",
+      title: "Three decisions when adding image padding",
+      intro: "This tool expands the area around an image without cropping it. Choose relative padding or a fixed canvas based on how the final margin must be defined.",
+      cards: [
+        ["Add the same proportion", "Relative padding uses each image's width and height to calculate the added space. It suits mixed dimensions that need a visually similar margin ratio."],
+        ["Standardize final dimensions", "Fixed canvas starts with an output size such as 512×512 and centers the source. Use it for product images or icons that must share one outer size."],
+        ["When space must be removed", "This tool makes the canvas larger. To detect and remove existing white or transparent margins, use Auto Trim in Image Cropper instead."],
+      ],
+      related: ["Remove existing margins: ", "/image-cropper/", "open Image Cropper"],
+    },
+  },
+  "image-cropper": {
+    ja: {
+      kicker: "切り抜きの判断",
+      title: "自動トリミングが向く画像、向かない画像",
+      intro: "Auto Trimは、被写体の外側にある均一な白または透明の余白を検出して切り取ります。画像の端まで背景や被写体が続く写真は、手動指定が安全です。",
+      cards: [
+        ["白・透明余白を自動削除", "スキャン素材、商品画像、書き出したロゴなど、外周がほぼ同じ色の画像に向きます。余白量を残せば、被写体ぎりぎりに切りすぎるのを防げます。"],
+        ["端に内容がある写真は手動で", "空や壁などの背景が画像端まで続く写真では、背景と余白の区別がつきません。プレビューを見ながら切り抜き範囲を指定します。"],
+        ["複数画像の見た目を統一", "切り抜いた後に固定キャンバスへ配置すると、画像ごとの外寸と被写体の位置を揃えられます。商品一覧や教材素材の整理に適しています。"],
+      ],
+      related: ["切り抜き後の外寸を揃える：", "/ja/canvas-padding/", "画像に余白を追加"],
+    },
+    en: {
+      kicker: "Cropping decisions",
+      title: "When automatic image trimming works—and when it does not",
+      intro: "Auto Trim detects a uniform white or transparent border outside the subject. Manual cropping is safer when a photo's background or subject reaches the image edge.",
+      cards: [
+        ["Remove white or transparent borders", "Use Auto Trim for scans, product shots and exported logos with a mostly uniform outer edge. Keep a small margin to avoid cutting too close to the subject."],
+        ["Crop edge-to-edge photos manually", "A sky, wall or other background that reaches the edge cannot be reliably distinguished from intentional space. Set the crop area while checking the preview."],
+        ["Normalize a group of images", "After trimming, place results on a fixed canvas to standardize their outer dimensions and subject position for product grids or teaching materials."],
+      ],
+      related: ["Standardize the result: ", "/canvas-padding/", "open Canvas Padding"],
+    },
+  },
+  "pdf/compress": {
+    ja: {
+      kicker: "圧縮方式の選び方",
+      title: "PDFの品質を維持して圧縮するには",
+      intro: "圧縮効果はPDFの中身で変わります。写真やスキャン画像が多いPDFほど軽くなりやすく、文字・図形中心または最適化済みのPDFはほとんど変わらない場合があります。",
+      cards: [
+        ["文字検索を保つなら「画質優先／おすすめ」", "埋め込まれたJPEG画像を再圧縮するため、PDF内の文字、リンク、ベクター図形はそのまま保たれます。まずは「おすすめ」で結果を確認します。"],
+        ["最大圧縮はページを画像化", "最大圧縮は各ページを画像として作り直します。容量を優先できますが、文字検索やリンク、ベクターの鮮明さが必要な文書には向きません。"],
+        ["圧縮後が大きい場合", "元PDFがすでに効率よく圧縮されていると、再処理で容量が増えることがあります。その場合は大きくなった結果を採用せず、元ファイルを返します。"],
+      ],
+      related: ["スキャンPDFを検索可能にする：", "/ja/pdf/ocr/", "OCR・検索可能PDFを開く"],
+    },
+    en: {
+      kicker: "Choosing a compression mode",
+      title: "How to compress a PDF while preserving useful quality",
+      intro: "The result depends on what is inside the PDF. Files with many photos or scanned pages usually shrink more; text, vector or already optimized PDFs may change very little.",
+      cards: [
+        ["Keep search with Quality or Recommended", "These modes recompress embedded JPEG images while preserving PDF text, links and vector artwork. Start with Recommended and inspect the saved result."],
+        ["Maximum turns pages into images", "Maximum rebuilds every page as an image. It can prioritize file size, but is unsuitable when searchable text, links or crisp vector graphics must remain."],
+        ["When compression makes a file larger", "An efficiently compressed source can grow after reprocessing. In that case the tool rejects the larger output and returns the original file instead."],
+      ],
+      related: ["Make scanned pages searchable: ", "/pdf/ocr/", "open OCR Searchable PDF"],
+    },
+  },
+  "svg-white-fill": {
+    ja: {
+      kicker: "検出精度の選び方",
+      title: "SVG線画の白塗りが漏れるときの確認点",
+      intro: "元の線を塗り替えず、閉じた領域の背面に白いパスを追加します。線の隙間と形状に合わせて自動検出の精度を選びます。",
+      cards: [
+        ["閉じた線画は自動処理", "線が連続して閉じているロゴ、アイコン、線画は自動検出に向きます。追加される白い形は元の線の後ろに置かれます。"],
+        ["小さな隙間は精度を上げる", "線の切れ目が小さい場合は、検出精度を上げると領域を閉じて扱えることがあります。隣接する別領域まで結合されていないか確認します。"],
+        ["大きな隙間は編集画面で補助", "開いた輪郭や意図的な大きい隙間は、自動判定だけでは閉領域になりません。手動編集で補助線を加え、対象領域を選び直します。"],
+      ],
+      related: ["自動検出を修正する：", "/ja/svg-white-fill/editor/", "白塗り編集を開く"],
+    },
+    en: {
+      kicker: "Choosing detection precision",
+      title: "What to check when white fill leaks from SVG line art",
+      intro: "The tool adds white paths behind closed regions without repainting the original lines. Choose detection precision according to gaps and contour complexity.",
+      cards: [
+        ["Closed line art works automatically", "Continuous closed logos, icons and line drawings are good candidates for automatic detection. Added white shapes sit behind the original strokes."],
+        ["Increase precision for small gaps", "A higher detection precision can bridge a small break in a contour. Check that nearby regions have not been joined unintentionally."],
+        ["Repair large gaps in the editor", "An open contour or intentional large gap is not a closed region. Add a guide line in the manual editor, then select the intended area again."],
+      ],
+      related: ["Correct automatic detection: ", "/svg-white-fill/editor/", "open the fill editor"],
+    },
+  },
+  "image-to-svg": {
+    ja: {
+      kicker: "素材の見極め",
+      title: "画像をSVG変換するときに向いている素材",
+      intro: "PNGやJPEGの輪郭をパスへ変換します。線画、ロゴ、アイコン、色数の少ない図は編集しやすいSVGになりやすく、写真や細かなグラデーションには向きません。",
+      cards: [
+        ["線画・ロゴ・アイコン", "輪郭が明確で背景とのコントラストが高い画像ほど、少ないパスで形を再現しやすくなります。変換前に余白やノイズを取り除くと調整しやすくなります。"],
+        ["写真・グラデーションは不向き", "色や明暗が連続する写真は、多数の細かなパスになりやすく、容量も増えます。写真の軽量化が目的ならWebP変換や画像圧縮を使います。"],
+        ["変換後は形を確認", "しきい値や簡略化を調整し、細線が消えていないか、不要な点が増えていないかを確認します。必要ならSVGクリーナーで不要情報を整理します。"],
+      ],
+      related: ["変換後のSVGを整理する：", "/ja/svg-cleaner/", "SVGクリーナーを開く"],
+    },
+    en: {
+      kicker: "Choosing source artwork",
+      title: "Which images are suitable for SVG conversion",
+      intro: "This tool converts PNG or JPEG contours into paths. Line art, logos, icons and limited-color graphics tend to produce editable SVGs; photographs and subtle gradients do not.",
+      cards: [
+        ["Line art, logos and icons", "Clear contours and strong background contrast are easier to reproduce with fewer paths. Removing margins and noise before tracing also makes the result easier to tune."],
+        ["Avoid photos and gradients", "Continuous color and light changes create many small paths and can increase file size. Use WebP conversion or image compression when the goal is to optimize a photo."],
+        ["Inspect the paths after tracing", "Tune threshold and simplification, then check for lost thin lines or excessive points. SVG Cleaner can remove unnecessary information afterward."],
+      ],
+      related: ["Clean the traced SVG: ", "/svg-cleaner/", "open SVG Cleaner"],
+    },
+  },
+};
+
+function installSearchOpportunityGuide(source, contract, ja) {
+  source = source.replace(/<section class="content-section search-opportunity" data-search-opportunity>[\s\S]*?<\/section>/g, "");
+  const guide = searchOpportunityGuides[contract?.route]?.[ja ? "ja" : "en"];
+  if (!guide) return source;
+  const cards = guide.cards.map(([title, body]) => `<article><h3>${title}</h3><p>${body}</p></article>`).join("");
+  const section = `<section class="content-section search-opportunity" data-search-opportunity><div class="section-kicker">${guide.kicker}</div><h2>${guide.title}</h2><p class="search-opportunity-intro">${guide.intro}</p><div class="tool-proof-cases">${cards}</div><p class="tool-proof-related">${guide.related[0]}<a href="${guide.related[1]}">${guide.related[2]}</a></p></section>`;
+  const insertionPoint = source.match(/<section class="content-section faq-section"|<section class="content-section pdf-support" data-pdf-support>|<section class="content-section tool-example" data-site-example>/)?.[0];
+  return insertionPoint
+    ? source.replace(insertionPoint, `${section}${insertionPoint}`)
+    : source.replace("</main>", `${section}</main>`);
+}
+
 const pdfSupportDetails = {
   merge: { name: ["PDF結合", "Merge PDFs"], input: ["2つ以上のPDF", "Two or more PDF files"], output: ["ページ順を保った1つのPDF", "One PDF in the chosen page order"], note: ["パスワード保護されたPDFは読み込めません。", "Password-protected PDFs cannot be opened."], related: ["reorder", "split", "compress"] },
   split: { name: ["PDF分割・抽出", "Split PDF"], input: ["1つのPDFと抽出するページ範囲", "One PDF and the page ranges to extract"], output: ["範囲ごとのPDF、または1ページずつのPDF", "PDFs by range or one PDF per page"], note: ["存在しないページ番号は指定できません。", "Page numbers outside the document cannot be selected."], related: ["delete-pages", "merge", "reorder"] },
@@ -566,6 +701,7 @@ for (const file of await htmlFiles(root)) {
   const contract = pageContract(file, source);
   source = installToolExample(source, contract, file.startsWith("ja/"));
   source = installPdfSupportContent(source, contract, file.startsWith("ja/"));
+  source = installSearchOpportunityGuide(source, contract, file.startsWith("ja/"));
   if (contract) {
     const locale = file.startsWith("ja/") ? "ja" : "en";
     const heading = textContent(source.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1]) || textContent(title.replace(/\s*[|—].*$/, ""));
@@ -642,6 +778,22 @@ const xmlEscape = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt
 async function pageLastModifiedDates() {
   const dates = new Map();
   try {
+    // Preserve the published date for pages whose primary content has not
+    // changed. Git history also contains shared header/footer commits, so the
+    // latest commit date alone would incorrectly refresh every sitemap entry.
+    const currentSitemap = await execFileAsync(
+      "git",
+      ["show", "HEAD:sitemap.xml"],
+      { cwd: projectRoot, maxBuffer: 10 * 1024 * 1024 },
+    ).then(({ stdout }) => stdout).catch(() => readFile(new URL("sitemap.xml", root), "utf8")).catch(() => "");
+    const existingDates = new Map(
+      [...currentSitemap.matchAll(/<url>[\s\S]*?<loc>([^<]+)<\/loc>[\s\S]*?<lastmod>([^<]+)<\/lastmod>[\s\S]*?<\/url>/g)]
+        .map(([, canonical, date]) => [canonical, date]),
+    );
+    for (const page of sitemapPages) {
+      const existingDate = existingDates.get(page.canonical);
+      if (existingDate) dates.set(page.file, existingDate);
+    }
     const { stdout: history } = await execFileAsync(
       "git",
       ["log", "--name-only", "--format=@@%cs", "--diff-filter=AM", "--", "*.html"],
@@ -651,7 +803,7 @@ async function pageLastModifiedDates() {
     for (const line of history.split(/\r?\n/)) {
       if (line.startsWith("@@")) {
         commitDate = line.slice(2).trim();
-      } else if (commitDate && line.endsWith("index.html") && !dates.has(line.trim())) {
+      } else if (commitDate && line.endsWith("index.html") && !dates.has(line.trim().replaceAll("\\", "/"))) {
         dates.set(line.trim().replaceAll("\\", "/"), commitDate);
       }
     }
